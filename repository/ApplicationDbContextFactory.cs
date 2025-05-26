@@ -1,11 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore.Design;
 using Microsoft.EntityFrameworkCore;
 using repository;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace PetAdoptionCenter.Repository
 {
@@ -14,7 +9,7 @@ namespace PetAdoptionCenter.Repository
         public ApplicationDbContext CreateDbContext(string[] args)
         {
             var optionsBuilder = new DbContextOptionsBuilder<ApplicationDbContext>();
-            optionsBuilder.UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Initial Catalog=TeamProject_PAC;Integrated Security=True;Connect Timeout=30;Encrypt=False;Trust Server Certificate=False;Application Intent=ReadWrite;Multi Subnet Failover=False");
+            optionsBuilder.UseSqlServer("Server=database-pac-aws.c63m02oekbza.us-east-1.rds.amazonaws.com,1433;Database=PetAdoptionCenter;User Id=admin;Password=REDACTED;TrustServerCertificate=True;");
             return new ApplicationDbContext(optionsBuilder.Options);
         }
     }
