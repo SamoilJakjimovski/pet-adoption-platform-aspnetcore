@@ -53,8 +53,8 @@ This is a classic **N-tier** layout. Repository interfaces live in the Repositor
 Prerequisites: the .NET 8 SDK, plus SQL Server LocalDB (Windows) or any SQL Server instance.
 
 ```bash
-git clone https://github.com/SamoilJakjimovski/TeamProject_PAC.git
-cd TeamProject_PAC
+git clone https://github.com/SamoilJakjimovski/pet-adoption-platform-aspnetcore.git
+cd pet-adoption-platform-aspnetcore
 
 # Optional: point at your own SQL Server instead of LocalDB
 dotnet user-secrets --project Aud8 set "ConnectionStrings:DefaultConnection" "Server=localhost,1433;Database=PetAdoptionCenter;User Id=sa;Password=<password>;TrustServerCertificate=True"
