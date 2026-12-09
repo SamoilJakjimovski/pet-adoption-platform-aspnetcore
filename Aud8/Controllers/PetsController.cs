@@ -78,6 +78,7 @@ namespace PetAdoptionCenter.Web.Controllers
         }
 
         // GET: Pets/Create
+        [Authorize(Roles = "Shelter,Adopter")]
         public async Task<IActionResult> Create()
         {
             var user = await _userManager.GetUserAsync(User);
@@ -201,6 +202,7 @@ namespace PetAdoptionCenter.Web.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Shelter")]
         public IActionResult Edit(Guid id, [Bind("Name,Age,PetType,Breed,Sex,Description,IsHouseTrained,FavouriteThings,HomeRequirements,Price,PhotoUrl,PetStatus,ShelterId,Id")] Pet pet)
         {
             if (id != pet.Id)
@@ -225,6 +227,7 @@ namespace PetAdoptionCenter.Web.Controllers
         }
 
         // GET: Pets/Delete/5
+        [Authorize(Roles = "Shelter")]
         public IActionResult Delete(Guid? id)
         {
             if (id == null)
@@ -244,6 +247,7 @@ namespace PetAdoptionCenter.Web.Controllers
         // POST: Pets/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Shelter")]
         public IActionResult DeleteConfirmed(Guid id)
         {
             var pet = _petService.GetPetById(id);
@@ -284,6 +288,7 @@ namespace PetAdoptionCenter.Web.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize]
         public IActionResult RateUsers(Guid userId, int rating, Guid id)
         {
             var user = _userRepository.Get(userId.ToString());

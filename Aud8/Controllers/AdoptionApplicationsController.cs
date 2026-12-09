@@ -19,6 +19,7 @@ using Stripe;
 
 namespace PetAdoptionCenter.Web.Controllers
 {
+    [Authorize]
     public class AdoptionApplicationsController : Controller
     {
         private readonly IAdoptionApplicationService _adoptionApplicationService;
@@ -35,6 +36,7 @@ namespace PetAdoptionCenter.Web.Controllers
         }
 
         // GET: AdoptionApplications
+        [Authorize(Roles = "Shelter")]
         public IActionResult Index()
         {
             return View(_adoptionApplicationService.GetAdoptionApplications());
@@ -131,6 +133,7 @@ namespace PetAdoptionCenter.Web.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "Shelter")]
         public IActionResult Accept(Guid? id)
         {
             var appForm = _adoptionApplicationService.GetAdoptionApplicationById(id);
@@ -138,6 +141,8 @@ namespace PetAdoptionCenter.Web.Controllers
             return RedirectToAction("Applications", new {petId = appForm.PetId});
         }
 
+        [HttpPost]
+        [Authorize(Roles = "Adopter")]
         public IActionResult PayOrder(string stripeEmail, string stripeToken, Guid? id)
         {
             var customerService = new CustomerService();
@@ -180,6 +185,7 @@ namespace PetAdoptionCenter.Web.Controllers
 
 
         // GET: AdoptionApplications/Edit/5
+        [Authorize(Roles = "Shelter")]
         public IActionResult Edit(Guid? id)
         {
             if (id == null)
@@ -202,6 +208,7 @@ namespace PetAdoptionCenter.Web.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Shelter")]
         public IActionResult Edit(Guid id, [Bind("AdoptionApplicationStatus,AdopterId,PetId,Question1,Question2,Question3,Question4,Question5,Question6,Question7,Question8,Question9,Question10,Id")] AdoptionApplication adoptionApplication)
         {
             if (id != adoptionApplication.Id)
@@ -226,6 +233,7 @@ namespace PetAdoptionCenter.Web.Controllers
         }
 
         // GET: AdoptionApplications/Delete/5
+        [Authorize(Roles = "Shelter")]
         public IActionResult Delete(Guid? id)
         {
             if (id == null)
@@ -245,6 +253,7 @@ namespace PetAdoptionCenter.Web.Controllers
         // POST: AdoptionApplications/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Shelter")]
         public IActionResult DeleteConfirmed(Guid id)
         {
             var adoptionApplication = _adoptionApplicationService.GetAdoptionApplicationById(id);
