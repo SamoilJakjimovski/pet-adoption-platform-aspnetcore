@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Claims;
@@ -8,6 +8,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+using PetAdoptionCenter.Domain.DomainEntities;
 using PetAdoptionCenter.Domain.enums;
 using PetAdoptionCenter.Domain.Models;
 using PetAdoptionCenter.Service.Interface;
@@ -22,12 +24,14 @@ namespace PetAdoptionCenter.Web.Controllers
         private readonly IAdoptionApplicationService _adoptionApplicationService;
         private readonly IPetService _petService;
         private readonly IUserRepository _userRepository;
+        private readonly StripeSettings _stripeSettings;
 
-        public AdoptionApplicationsController(IAdoptionApplicationService adoptionApplicationService, IPetService petService, IUserRepository userRepository)
+        public AdoptionApplicationsController(IAdoptionApplicationService adoptionApplicationService, IPetService petService, IUserRepository userRepository, IOptions<StripeSettings> stripeSettings)
         {
             _adoptionApplicationService = adoptionApplicationService;
             _petService = petService;
             _userRepository = userRepository;
+            _stripeSettings = stripeSettings.Value;
         }
 
         // GET: AdoptionApplications
@@ -139,7 +143,7 @@ namespace PetAdoptionCenter.Web.Controllers
             var customerService = new CustomerService();
             var chargeService = new ChargeService();
             string userId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? "N/A";
-            StripeConfiguration.ApiKey = "REDACTED";
+            StripeConfiguration.ApiKey = _stripeSettings.SecretKey;
             var appForm = _adoptionApplicationService.GetAdoptionApplicationById(id);
 
             var customer = customerService.Create(new CustomerCreateOptions
